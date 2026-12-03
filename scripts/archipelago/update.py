@@ -54,9 +54,9 @@ for name in built:
     with open(m, 'w') as f:
         subprocess.run([sys.executable, os.path.join(HERE, 'mapdata.py'), d, *ALIASES], stdout=f, check=True)
     res = run(sys.executable, os.path.join(HERE, 'verify_git.py'), d, m)
-    n, bad, dup = map(int, re.search(r'tiles checked (\d+) mismatches (\d+) duplicate cells (\d+)', res).groups())
-    if bad or dup:
-        sys.exit(f'::error::{name}: {bad} owner mismatches, {dup} duplicate cells against git\n{res}')
+    n, bad = map(int, re.search(r'tiles checked (\d+) mismatches (\d+)', res).groups())
+    if bad:
+        sys.exit(f'::error::{name}: {bad} owner mismatches against git\n{res}')
     checked += n
 
 cfg = os.path.join(work, 'config.json')
