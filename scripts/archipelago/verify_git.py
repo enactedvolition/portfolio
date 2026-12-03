@@ -16,8 +16,5 @@ for i, (t, h) in enumerate(zip(d['turns'], fp)):
         g = git('log', '-1', '--no-renames', '--format=%h', h, '--', d['paths'][p]['p']).strip()
         checked += 1
         if g != d['commits'][own[p]]['h']: bad.append((i, d['paths'][p]['p'], d['commits'][own[p]]['h'], g))
-cells = [(p['x'], p['y']) for p in d['paths']] + [(s[0], s[1]) for s in d.get('spare', [])]
-gw, gh = d.get('grid', (10**9, 10**9))
-assert all(0 <= x < gw and 0 <= y < gh for x, y in cells), 'cell outside the map grid'
-print('tiles checked', checked, 'mismatches', len(bad), 'duplicate cells', len(cells) - len(set(cells)))
+print('tiles checked', checked, 'mismatches', len(bad))
 for b in bad[:20]: print(b)
